@@ -1,0 +1,16 @@
+# Code-analysis output (reveals project structure) - never publish
+.ua/
+.understand-anything/
+
+# Archives and duplicates
+*.zip
+
+# Local / tooling artifacts
+node_modules/
+test-results/playwright-artifacts/
+.env
+.env.*
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

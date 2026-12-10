@@ -1,0 +1,27 @@
+﻿
+Running 14 tests using 1 worker
+
+node.exe : (node:4848) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:4848) War... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 gymmatch.spec.js:22:3 › Home page › loads and links to the other pages (622ms)
+  ok  2 gymmatch.spec.js:36:3 › Gym logic functions › distance, time, hours, split and equipment (184ms)
+  ok  3 gymmatch.spec.js:73:3 › Find My Gym page › shows an error when no area is chosen (211ms)
+  ok  4 gymmatch.spec.js:81:3 › Find My Gym page › shows an error for a wrong budget (210ms)
+  ok  5 gymmatch.spec.js:90:3 › Find My Gym page › ranks the gyms: living in Smouha with a good budget picks the Smouha gym (236ms)
+  ok  6 gymmatch.spec.js:113:3 › Find My Gym page › scores are sorted and closed / over-budget gyms are explained (235ms)
+  ok  7 gymmatch.spec.js:145:3 › Diet logic functions › BMI, BMR, macros and validation (163ms)
+  ok  8 gymmatch.spec.js:181:3 › Diet Plan page › calculates a full plan without InBody data (248ms)
+  ok  9 gymmatch.spec.js:203:3 › Diet Plan page › uses Katch-McArdle when body fat is given, and the goal changes calories (223ms)
+  ok 10 gymmatch.spec.js:218:3 › Diet Plan page › shows an error for wrong weight and does not show results (214ms)
+  ok 11 gymmatch.spec.js:228:3 › Diet Plan page › shows an error when fields are empty (190ms)
+  ok 12 gymmatch.spec.js:239:5 › Phone screen › index.html has no sideways scrolling on a phone (157ms)
+  ok 13 gymmatch.spec.js:239:5 › Phone screen › gym.html has no sideways scrolling on a phone (160ms)
+  ok 14 gymmatch.spec.js:239:5 › Phone screen › diet.html has no sideways scrolling on a phone (163ms)
+
+  14 passed (5.3s)

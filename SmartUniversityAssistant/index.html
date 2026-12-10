@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart University Assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Sidebar navigation ===== -->
+  <aside class="sidebar">
+    <div class="logo">
+      <span class="logo-icon" aria-hidden="true">🎓</span>
+      <span>Smart University<br> Assistant</span>
+    </div>
+
+    <nav aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><button class="nav-btn active" data-section="dashboard" aria-current="page"><span aria-hidden="true">🏠</span> Dashboard</button></li>
+        <li><button class="nav-btn" data-section="subjects"><span aria-hidden="true">📚</span> Subjects</button></li>
+        <li><button class="nav-btn" data-section="schedule"><span aria-hidden="true">🗓️</span> Schedule</button></li>
+        <li><button class="nav-btn" data-section="exams"><span aria-hidden="true">📝</span> Exams</button></li>
+        <li><button class="nav-btn" data-section="assignments"><span aria-hidden="true">📌</span> Assignments</button></li>
+        <li><button class="nav-btn" data-section="grades"><span aria-hidden="true">🧮</span> Grades</button></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="main">
+
+    <!-- ===================== DASHBOARD ===================== -->
+    <section id="dashboard" class="section active">
+      <header class="page-header">
+        <h1 id="welcome-message">Welcome, Student! 👋</h1>
+        <p class="subtitle"><span id="current-date"></span> · <span id="semester-label">Semester not set</span></p>
+      </header>
+
+      <div class="cards">
+        <button class="card stat-card" data-go="subjects">
+          <span class="stat-icon" aria-hidden="true">📚</span>
+          <span class="stat-number" id="count-subjects">0</span>
+          <span class="stat-label">Subjects</span>
+        </button>
+        <button class="card stat-card" data-go="exams">
+          <span class="stat-icon" aria-hidden="true">📝</span>
+          <span class="stat-number" id="count-exams">0</span>
+          <span class="stat-label">Upcoming Exams</span>
+        </button>
+        <button class="card stat-card" data-go="assignments">
+          <span class="stat-icon" aria-hidden="true">📌</span>
+          <span class="stat-number" id="count-assignments">0</span>
+          <span class="stat-label">Pending Assignments</span>
+        </button>
+        <button class="card stat-card" data-go="schedule">
+          <span class="stat-icon" aria-hidden="true">🕘</span>
+          <span class="stat-number" id="count-lectures">0</span>
+          <span class="stat-label">Lectures Today</span>
+        </button>
+      </div>
+
+      <div class="two-columns">
+        <div class="card">
+          <h2>Today's Lectures</h2>
+          <ul id="today-lectures" class="simple-list"></ul>
+        </div>
+        <div class="card">
+          <h2>Upcoming Exams</h2>
+          <ul id="dashboard-exams" class="simple-list"></ul>
+        </div>
+      </div>
+
+      <div class="two-columns">
+        <div class="card">
+          <h2>Pending Assignments</h2>
+          <ul id="dashboard-assignments" class="simple-list"></ul>
+        </div>
+        <div class="card">
+          <h2>Your Profile</h2>
+          <form id="profile-form" novalidate>
+            <div class="form-group">
+              <label for="student-name">Your name</label>
+              <input type="text" id="student-name" maxlength="40" placeholder="e.g. Ahmed">
+            </div>
+            <div class="form-group">
+              <label for="semester">Current semester</label>
+              <input type="text" id="semester" maxlength="40" placeholder="e.g. Fall 2026">
+            </div>
+            <button type="submit" class="btn btn-primary">Save Profile</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SUBJECTS ===================== -->
+    <section id="subjects" class="section">
+      <header class="page-header">
+        <h1>Subjects</h1>
+        <p class="subtitle">Start here: add your subjects first, then use them in the schedule, exams and assignments.</p>
+      </header>
+
+      <div class="card">
+        <h2 id="subject-form-title">Add a Subject</h2>
+        <form id="subject-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="subject-name">Subject name <span class="required">*</span></label>
+              <input type="text" id="subject-name" maxlength="50" placeholder="e.g. Human-Computer Interaction" aria-describedby="subject-name-error">
+              <p class="error" id="subject-name-error"></p>
+            </div>
+            <div class="form-group">
+              <label for="subject-instructor">Instructor name <span class="required">*</span></label>
+              <input type="text" id="subject-instructor" maxlength="50" placeholder="e.g. Dr. Mona Ali" aria-describedby="subject-instructor-error">
+              <p class="error" id="subject-instructor-error"></p>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="subject-info">Subject information (optional)</label>
+            <textarea id="subject-info" rows="2" maxlength="200" placeholder="e.g. Code CS305, 3 credit hours"></textarea>
+          </div>
+          <div class="form-buttons">
+            <button type="submit" class="btn btn-primary" id="subject-submit">+ Add Subject</button>
+            <button type="button" class="btn btn-secondary hidden" id="subject-cancel">Cancel Editing</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="subject-list" class="subject-grid"></div>
+    </section>
+
+    <!-- ===================== SCHEDULE ===================== -->
+    <section id="schedule" class="section">
+      <header class="page-header">
+        <h1>Lecture Schedule</h1>
+        <p class="subtitle">Your weekly lectures, organized by day.</p>
+      </header>
+
+      <div class="card">
+        <h2>Add a Lecture</h2>
+        <p class="no-subjects-hint hidden">You need at least one subject first. <button type="button" class="link-btn" data-go="subjects">Go to Subjects →</button></p>
+        <form id="lecture-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="lecture-subject">Subject <span class="required">*</span></label>
+              <select id="lecture-subject" class="subject-select"></select>
+            </div>
+            <div class="form-group">
+              <label for="lecture-day">Day <span class="required">*</span></label>
+              <select id="lecture-day">
+                <option value="Saturday">Saturday</option>
+                <option value="Sunday">Sunday</option>
+                <option value="Monday">Monday</option>
+                <option value="Tuesday">Tuesday</option>
+                <option value="Wednesday">Wednesday</option>
+                <option value="Thursday">Thursday</option>
+                <option value="Friday">Friday</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row three">
+            <div class="form-group">
+              <label for="lecture-start">Start time <span class="required">*</span></label>
+              <input type="time" id="lecture-start" value="09:00" aria-describedby="lecture-start-error">
+              <p class="error" id="lecture-start-error"></p>
+            </div>
+            <div class="form-group">
+              <label for="lecture-end">End time <span class="required">*</span></label>
+              <input type="time" id="lecture-end" value="10:30" aria-describedby="lecture-end-error">
+              <p class="error" id="lecture-end-error"></p>
+            </div>
+            <div class="form-group">
+              <label for="lecture-location">Location <span class="required">*</span></label>
+              <input type="text" id="lecture-location" maxlength="40" placeholder="e.g. Hall 3" aria-describedby="lecture-location-error">
+              <p class="error" id="lecture-location-error"></p>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">+ Add Lecture</button>
+        </form>
+      </div>
+
+      <div id="week-grid" class="week-grid"></div>
+    </section>
+
+    <!-- ===================== EXAMS ===================== -->
+    <section id="exams" class="section">
+      <header class="page-header">
+        <h1>Exams</h1>
+        <p class="subtitle">Keep track of your upcoming exams.</p>
+      </header>
+
+      <div class="card">
+        <h2>Add an Exam</h2>
+        <p class="no-subjects-hint hidden">You need at least one subject first. <button type="button" class="link-btn" data-go="subjects">Go to Subjects →</button></p>
+        <form id="exam-form" novalidate>
+          <div class="form-row three">
+            <div class="form-group">
+              <label for="exam-subject">Subject <span class="required">*</span></label>
+              <select id="exam-subject" class="subject-select"></select>
+            </div>
+            <div class="form-group">
+              <label for="exam-date">Exam date <span class="required">*</span></label>
+              <input type="date" id="exam-date" aria-describedby="exam-date-error">
+              <p class="error" id="exam-date-error"></p>
+            </div>
+            <div class="form-group">
+              <label for="exam-location">Location <span class="required">*</span></label>
+              <input type="text" id="exam-location" maxlength="40" placeholder="e.g. Main Hall" aria-describedby="exam-location-error">
+              <p class="error" id="exam-location-error"></p>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">+ Add Exam</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Upcoming Exams</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr><th scope="col">Subject</th><th scope="col">Date</th><th scope="col">Time left</th><th scope="col">Location</th><th scope="col"><span class="sr-only">Actions</span></th></tr>
+            </thead>
+            <tbody id="exam-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ASSIGNMENTS ===================== -->
+    <section id="assignments" class="section">
+      <header class="page-header">
+        <h1>Assignments</h1>
+        <p class="subtitle">Never miss a deadline again.</p>
+      </header>
+
+      <div class="card">
+        <h2>Add an Assignment</h2>
+        <p class="no-subjects-hint hidden">You need at least one subject first. <button type="button" class="link-btn" data-go="subjects">Go to Subjects →</button></p>
+        <form id="assignment-form" novalidate>
+          <div class="form-row three">
+            <div class="form-group">
+              <label for="assignment-title">Title <span class="required">*</span></label>
+              <input type="text" id="assignment-title" maxlength="60" placeholder="e.g. Usability report" aria-describedby="assignment-title-error">
+              <p class="error" id="assignment-title-error"></p>
+            </div>
+            <div class="form-group">
+              <label for="assignment-subject">Subject <span class="required">*</span></label>
+              <select id="assignment-subject" class="subject-select"></select>
+            </div>
+            <div class="form-group">
+              <label for="assignment-deadline">Deadline <span class="required">*</span></label>
+              <input type="date" id="assignment-deadline" aria-describedby="assignment-deadline-error">
+              <p class="error" id="assignment-deadline-error"></p>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">+ Add Assignment</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Your Assignments</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr><th scope="col">Done</th><th scope="col">Title</th><th scope="col">Subject</th><th scope="col">Deadline</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Actions</span></th></tr>
+            </thead>
+            <tbody id="assignment-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== GRADES ===================== -->
+    <section id="grades" class="section">
+      <header class="page-header">
+        <h1>Grade Calculator</h1>
+        <p class="subtitle">Find out your percentage in one click.</p>
+      </header>
+
+      <div class="card grade-card">
+        <form id="grade-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="obtained-marks">Obtained marks <span class="required">*</span></label>
+              <input type="number" id="obtained-marks" min="0" step="0.5" placeholder="e.g. 42" aria-describedby="obtained-marks-error">
+              <p class="error" id="obtained-marks-error"></p>
+            </div>
+            <div class="form-group">
+              <label for="maximum-marks">Maximum marks <span class="required">*</span></label>
+              <input type="number" id="maximum-marks" min="1" step="0.5" placeholder="e.g. 50" aria-describedby="maximum-marks-error">
+              <p class="error" id="maximum-marks-error"></p>
+            </div>
+          </div>
+          <div class="form-buttons">
+            <button type="submit" class="btn btn-primary">Calculate</button>
+            <button type="reset" class="btn btn-secondary" id="grade-reset">Clear</button>
+          </div>
+        </form>
+
+        <div id="grade-result" class="grade-result hidden" aria-live="polite">
+          <p class="grade-percent" id="grade-percent"></p>
+          <div class="progress-bar"><div class="progress-fill" id="grade-fill"></div></div>
+          <p class="grade-label" id="grade-label"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Small feedback message after every action -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

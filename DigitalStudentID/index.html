@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Student ID</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Header and navigation ===== -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">🎓</span>
+        <div>
+          <p class="brand-name">Digital Student ID</p>
+          <p class="brand-university university-name"></p>
+        </div>
+      </div>
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><button class="nav-btn active" data-section="dashboard" aria-current="page"><span aria-hidden="true">🏠</span> Dashboard</button></li>
+          <li><button class="nav-btn" data-section="card"><span aria-hidden="true">🪪</span> My ID Card</button></li>
+          <li><button class="nav-btn" data-section="profile"><span aria-hidden="true">✏️</span> Edit Profile</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- ===================== DASHBOARD ===================== -->
+    <section id="dashboard" class="section active" aria-labelledby="dashboard-title">
+      <div class="welcome card-box">
+        <div class="welcome-photo photo-holder" aria-hidden="true"></div>
+        <div class="welcome-text">
+          <h1 id="dashboard-title">Welcome, <span class="first-name"></span>! 👋</h1>
+          <p class="welcome-info"><span class="student-id-text"></span> · <span class="faculty-text"></span></p>
+          <p class="welcome-info"><span class="year-text"></span></p>
+        </div>
+        <button class="btn btn-primary" data-go="card">🪪 Show My ID Card</button>
+      </div>
+
+      <h2 class="block-title">Quick Access</h2>
+      <div class="quick-grid">
+        <button class="quick-btn" data-go="schedule">
+          <span class="quick-icon" aria-hidden="true">🗓️</span>
+          <span class="quick-title">Schedule</span>
+          <span class="quick-text">This week's lectures</span>
+        </button>
+        <button class="quick-btn" data-go="subjects">
+          <span class="quick-icon" aria-hidden="true">📚</span>
+          <span class="quick-title">Subjects</span>
+          <span class="quick-text">Your registered courses</span>
+        </button>
+        <button class="quick-btn" data-go="services">
+          <span class="quick-icon" aria-hidden="true">🏛️</span>
+          <span class="quick-title">University Services</span>
+          <span class="quick-text">Offices and requests</span>
+        </button>
+        <button class="quick-btn" data-go="info">
+          <span class="quick-icon" aria-hidden="true">👤</span>
+          <span class="quick-title">Student Information</span>
+          <span class="quick-text">Your personal details</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================== ID CARD ===================== -->
+    <section id="card" class="section" aria-labelledby="card-title">
+      <div class="page-header no-print">
+        <h1 id="card-title">My Digital ID Card</h1>
+        <p class="subtitle">Tap the card or press "Flip card" to see the back.</p>
+      </div>
+
+      <div class="card-stage">
+        <!-- The whole card is a button so it can be flipped with mouse, touch or keyboard -->
+        <button type="button" class="id-card" id="id-card" aria-label="Student ID card, front side. Press to flip.">
+          <span class="id-card-inner">
+
+            <!-- FRONT -->
+            <span class="id-face id-front">
+              <span class="id-top">
+                <span class="id-logo" aria-hidden="true">🎓</span>
+                <span class="id-university">
+                  <span class="university-name"></span>
+                  <span class="id-type">STUDENT IDENTITY CARD</span>
+                </span>
+              </span>
+              <span class="id-body">
+                <span class="id-photo photo-holder"></span>
+                <span class="id-info">
+                  <span class="id-name name-text"></span>
+                  <span class="id-row"><span class="id-label">Student ID</span><span class="id-value id-number student-id-text"></span></span>
+                  <span class="id-row"><span class="id-label">Faculty</span><span class="id-value faculty-text"></span></span>
+                  <span class="id-row"><span class="id-label">Department</span><span class="id-value department-text"></span></span>
+                  <span class="id-row"><span class="id-label">Academic Year</span><span class="id-value year-text"></span></span>
+                </span>
+              </span>
+              <span class="id-bottom">
+                <span>Valid for academic year <strong class="academic-year"></strong></span>
+                <span class="id-demo">DEMO</span>
+              </span>
+            </span>
+
+            <!-- BACK -->
+            <span class="id-face id-back">
+              <span class="id-stripe" aria-hidden="true"></span>
+              <span class="id-back-body">
+                <span class="qr" id="qr" aria-hidden="true"></span>
+                <span class="id-back-text">
+                  <span class="id-back-title name-text"></span>
+                  <span class="id-number student-id-text"></span>
+                  <span class="id-back-note">This card belongs to the student named above. If found, please return it to the Student Affairs office.</span>
+                  <span class="id-back-note demo-note">Demo card for an HCI project, not an official document.</span>
+                </span>
+              </span>
+            </span>
+          </span>
+        </button>
+      </div>
+
+      <div class="card-actions no-print">
+        <button type="button" class="btn btn-primary" id="flip-btn">🔄 Flip Card</button>
+        <button type="button" class="btn btn-secondary" id="details-btn" aria-expanded="false" aria-controls="details-panel">📋 Show Details</button>
+        <button type="button" class="btn btn-secondary" id="print-btn">🖨️ Print / Save as PDF</button>
+      </div>
+
+      <div id="details-panel" class="card-box details-panel hidden no-print">
+        <h2>Student Details</h2>
+        <dl class="details-list" id="details-list"></dl>
+        <button type="button" class="btn btn-secondary btn-small" data-go="profile">✏️ Edit these details</button>
+      </div>
+    </section>
+
+    <!-- ===================== EDIT PROFILE ===================== -->
+    <section id="profile" class="section" aria-labelledby="profile-title">
+      <div class="page-header">
+        <h1 id="profile-title">Edit Profile</h1>
+        <p class="subtitle">Changes appear on your ID card after you press "Save Changes".</p>
+      </div>
+
+      <form id="profile-form" class="card-box profile-form" novalidate>
+        <div class="photo-edit">
+          <div class="profile-photo photo-holder" id="form-photo" aria-hidden="true"></div>
+          <div>
+            <label for="photo-input">Student photo</label>
+            <input type="file" id="photo-input" accept="image/*" aria-describedby="photo-hint photo-input-error">
+            <p class="hint" id="photo-hint">A clear photo of your face. JPG or PNG.</p>
+            <p class="error" id="photo-input-error"></p>
+            <button type="button" class="btn btn-secondary btn-small" id="remove-photo">Remove photo</button>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name-input">Full name <span class="required">*</span></label>
+            <input type="text" id="name-input" maxlength="40" autocomplete="name" aria-describedby="name-input-error">
+            <p class="error" id="name-input-error"></p>
+          </div>
+          <div class="form-group">
+            <label for="id-input">Student ID <span class="required">*</span></label>
+            <input type="text" id="id-input" maxlength="10" inputmode="numeric" aria-describedby="id-hint id-input-error">
+            <p class="hint" id="id-hint">6 to 10 digits, numbers only.</p>
+            <p class="error" id="id-input-error"></p>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="faculty-input">Faculty <span class="required">*</span></label>
+            <select id="faculty-input" aria-describedby="faculty-input-error"></select>
+            <p class="error" id="faculty-input-error"></p>
+          </div>
+          <div class="form-group">
+            <label for="department-input">Department <span class="required">*</span></label>
+            <input type="text" id="department-input" maxlength="40" placeholder="e.g. Software Engineering" aria-describedby="department-input-error">
+            <p class="error" id="department-input-error"></p>
+          </div>
+        </div>
+
+        <div class="form-group form-half">
+          <label for="year-input">Academic year <span class="required">*</span></label>
+          <select id="year-input" aria-describedby="year-input-error"></select>
+          <p class="error" id="year-input-error"></p>
+        </div>
+
+        <div class="form-buttons">
+          <button type="submit" class="btn btn-primary">💾 Save Changes</button>
+          <button type="button" class="btn btn-secondary" id="undo-btn">↩ Undo Changes</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===================== QUICK ACCESS PAGES ===================== -->
+    <section id="schedule" class="section" aria-labelledby="schedule-title">
+      <button class="back-btn" data-go="dashboard">← Back to Dashboard</button>
+      <h1 id="schedule-title" class="page-title">Weekly Schedule</h1>
+      <div class="card-box">
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th scope="col">Day</th><th scope="col">Time</th><th scope="col">Subject</th><th scope="col">Room</th></tr></thead>
+            <tbody id="schedule-table"></tbody>
+          </table>
+        </div>
+        <p class="hint sample-note">Sample schedule for this project.</p>
+      </div>
+    </section>
+
+    <section id="subjects" class="section" aria-labelledby="subjects-title">
+      <button class="back-btn" data-go="dashboard">← Back to Dashboard</button>
+      <h1 id="subjects-title" class="page-title">Registered Subjects</h1>
+      <div id="subject-list" class="tile-grid"></div>
+      <p class="hint sample-note">Sample subjects for this project.</p>
+    </section>
+
+    <section id="services" class="section" aria-labelledby="services-title">
+      <button class="back-btn" data-go="dashboard">← Back to Dashboard</button>
+      <h1 id="services-title" class="page-title">University Services</h1>
+      <div id="service-list" class="tile-grid"></div>
+    </section>
+
+    <section id="info" class="section" aria-labelledby="info-title">
+      <button class="back-btn" data-go="dashboard">← Back to Dashboard</button>
+      <h1 id="info-title" class="page-title">Student Information</h1>
+      <div class="card-box info-box">
+        <div class="info-photo photo-holder" aria-hidden="true"></div>
+        <dl class="details-list" id="info-list"></dl>
+      </div>
+      <div class="form-buttons">
+        <button class="btn btn-primary" data-go="profile">✏️ Edit Profile</button>
+        <button class="btn btn-secondary" data-go="card">🪪 View ID Card</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

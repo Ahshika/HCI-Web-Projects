@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find My Lost Item</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Top navigation ===== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" data-go="home" aria-label="Find My Lost Item, go to home page">
+        <span aria-hidden="true">🔍</span> Find My Lost Item
+      </button>
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><button class="nav-btn active" data-section="home" aria-current="page">Home</button></li>
+          <li><button class="nav-btn" data-section="browse">Browse Items</button></li>
+          <li><button class="nav-btn" data-section="report-lost">Report Lost</button></li>
+          <li><button class="nav-btn" data-section="report-found">Report Found</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- ===================== HOME ===================== -->
+    <section id="home" class="section active">
+      <div class="hero">
+        <h1>Lost something on campus?</h1>
+        <p>Report lost belongings and browse items found by other students.</p>
+
+        <form id="home-search-form" class="search-box" role="search">
+          <label for="home-search" class="sr-only">Search items by name</label>
+          <input type="search" id="home-search" placeholder="Search by item name, e.g. wallet, keys, laptop">
+          <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+
+        <div class="hero-actions">
+          <button class="btn btn-lost" data-go="report-lost">😟 I lost something</button>
+          <button class="btn btn-found" data-go="report-found">🙌 I found something</button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <button class="stat-card" data-show-status="all">
+          <span class="stat-number" id="count-total">0</span>
+          <span class="stat-label">Reported items</span>
+        </button>
+        <button class="stat-card stat-lost" data-show-status="lost">
+          <span class="stat-number" id="count-lost">0</span>
+          <span class="stat-label">Still lost</span>
+        </button>
+        <button class="stat-card stat-found" data-show-status="found">
+          <span class="stat-number" id="count-found">0</span>
+          <span class="stat-label">Found</span>
+        </button>
+        <button class="stat-card stat-returned" data-show-status="returned">
+          <span class="stat-number" id="count-returned">0</span>
+          <span class="stat-label">Returned to owner</span>
+        </button>
+      </div>
+
+      <div class="recent">
+        <div>
+          <div class="section-title">
+            <h2>Recently Lost</h2>
+            <button class="link-btn" data-show-status="lost">See all lost →</button>
+          </div>
+          <div id="recent-lost" class="item-grid small"></div>
+        </div>
+        <div>
+          <div class="section-title">
+            <h2>Recently Found</h2>
+            <button class="link-btn" data-show-status="found">See all found →</button>
+          </div>
+          <div id="recent-found" class="item-grid small"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== BROWSE ===================== -->
+    <section id="browse" class="section">
+      <div class="page-header">
+        <h1>Browse Items</h1>
+        <p class="subtitle">Click any item to see its details and contact information.</p>
+      </div>
+
+      <div class="filters card">
+        <div class="form-group search-group">
+          <label for="search-input">Search by name</label>
+          <input type="search" id="search-input" placeholder="e.g. black backpack">
+        </div>
+        <div class="form-group">
+          <label for="filter-status">Status</label>
+          <select id="filter-status">
+            <option value="all">All statuses</option>
+            <option value="lost">Lost</option>
+            <option value="found">Found</option>
+            <option value="returned">Returned</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="filter-category">Category</label>
+          <select id="filter-category" class="category-select">
+            <option value="all">All categories</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="filter-location">Location</label>
+          <select id="filter-location" class="location-select">
+            <option value="all">All locations</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-secondary" id="clear-filters">Clear filters</button>
+      </div>
+
+      <p id="results-count" class="results-count" aria-live="polite"></p>
+      <div id="item-list" class="item-grid"></div>
+    </section>
+
+    <!-- ===================== REPORT LOST ===================== -->
+    <section id="report-lost" class="section">
+      <div class="page-header">
+        <h1><span aria-hidden="true">😟</span> Report a Lost Item</h1>
+        <p class="subtitle">Fill in what you remember. Fields marked <span class="required">*</span> are required.</p>
+      </div>
+
+      <form id="lost-form" class="card report-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="lost-name">Item name <span class="required">*</span></label>
+            <input type="text" id="lost-name" maxlength="50" placeholder="e.g. Blue water bottle" aria-describedby="lost-name-error">
+            <p class="error" id="lost-name-error"></p>
+          </div>
+          <div class="form-group">
+            <label for="lost-category">Category <span class="required">*</span></label>
+            <select id="lost-category" class="category-select" aria-describedby="lost-category-error">
+              <option value="">Choose a category...</option>
+            </select>
+            <p class="error" id="lost-category-error"></p>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="lost-description">Description <span class="required">*</span></label>
+          <textarea id="lost-description" rows="3" maxlength="300" placeholder="Color, brand, size, stickers or anything that helps identify it" aria-describedby="lost-description-error"></textarea>
+          <p class="error" id="lost-description-error"></p>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="lost-location">Last known location <span class="required">*</span></label>
+            <select id="lost-location" class="location-select" aria-describedby="lost-location-error">
+              <option value="">Choose a place...</option>
+            </select>
+            <p class="error" id="lost-location-error"></p>
+          </div>
+          <div class="form-group">
+            <label for="lost-place">Place details (optional)</label>
+            <input type="text" id="lost-place" maxlength="60" placeholder="e.g. 2nd floor, near the printers">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="lost-date">Date lost <span class="required">*</span></label>
+            <input type="date" id="lost-date" class="report-date" aria-describedby="lost-date-error">
+            <p class="error" id="lost-date-error"></p>
+          </div>
+          <div class="form-group">
+            <label for="lost-contact">Contact information <span class="required">*</span></label>
+            <input type="text" id="lost-contact" maxlength="60" placeholder="Email or phone number" aria-describedby="lost-contact-hint lost-contact-error">
+            <p class="hint" id="lost-contact-hint">Visible to other students so they can reach you.</p>
+            <p class="error" id="lost-contact-error"></p>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="lost-image">Photo (optional)</label>
+          <input type="file" id="lost-image" accept="image/*" aria-describedby="lost-image-error">
+          <p class="error" id="lost-image-error"></p>
+          <div class="image-preview hidden" id="lost-preview">
+            <img alt="Preview of the selected photo">
+            <button type="button" class="btn-small remove-image" data-type="lost">Remove photo</button>
+          </div>
+        </div>
+
+        <div class="form-buttons">
+          <button type="submit" class="btn btn-lost">Submit Lost Report</button>
+          <button type="reset" class="btn btn-secondary">Clear form</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===================== REPORT FOUND ===================== -->
+    <section id="report-found" class="section">
+      <div class="page-header">
+        <h1><span aria-hidden="true">🙌</span> Report a Found Item</h1>
+        <p class="subtitle">Thank you for helping! Fields marked <span class="required">*</span> are required.</p>
+      </div>
+
+      <form id="found-form" class="card report-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="found-name">Item name <span class="required">*</span></label>
+            <input type="text" id="found-name" maxlength="50" placeholder="e.g. Student ID card" aria-describedby="found-name-error">
+            <p class="error" id="found-name-error"></p>
+          </div>
+          <div class="form-group">
+            <label for="found-category">Category <span class="required">*</span></label>
+            <select id="found-category" class="category-select" aria-describedby="found-category-error">
+              <option value="">Choose a category...</option>
+            </select>
+            <p class="error" id="found-category-error"></p>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="found-description">Description <span class="required">*</span></label>
+          <textarea id="found-description" rows="3" maxlength="300" placeholder="Describe the item (you may keep one detail secret to verify the real owner)" aria-describedby="found-description-error"></textarea>
+          <p class="error" id="found-description-error"></p>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="found-location">Location found <span class="required">*</span></label>
+            <select id="found-location" class="location-select" aria-describedby="found-location-error">
+              <option value="">Choose a place...</option>
+            </select>
+            <p class="error" id="found-location-error"></p>
+          </div>
+          <div class="form-group">
+            <label for="found-place">Place details (optional)</label>
+            <input type="text" id="found-place" maxlength="60" placeholder="e.g. Left on table 4">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="found-date">Date found <span class="required">*</span></label>
+            <input type="date" id="found-date" class="report-date" aria-describedby="found-date-error">
+            <p class="error" id="found-date-error"></p>
+          </div>
+          <div class="form-group">
+            <label for="found-contact">Contact information <span class="required">*</span></label>
+            <input type="text" id="found-contact" maxlength="60" placeholder="Email or phone number" aria-describedby="found-contact-hint found-contact-error">
+            <p class="hint" id="found-contact-hint">Visible to other students so the owner can reach you.</p>
+            <p class="error" id="found-contact-error"></p>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="found-image">Photo (optional)</label>
+          <input type="file" id="found-image" accept="image/*" aria-describedby="found-image-error">
+          <p class="error" id="found-image-error"></p>
+          <div class="image-preview hidden" id="found-preview">
+            <img alt="Preview of the selected photo">
+            <button type="button" class="btn-small remove-image" data-type="found">Remove photo</button>
+          </div>
+        </div>
+
+        <div class="form-buttons">
+          <button type="submit" class="btn btn-found">Submit Found Report</button>
+          <button type="reset" class="btn btn-secondary">Clear form</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- ===== Item details window ===== -->
+  <dialog id="details-dialog" aria-labelledby="details-title">
+    <div class="dialog-content">
+      <button type="button" class="close-btn" id="close-details" aria-label="Close details">✕</button>
+      <div id="details-image" class="details-image"></div>
+      <div class="details-body">
+        <span id="details-status" class="status"></span>
+        <h2 id="details-title"></h2>
+        <p id="details-description" class="details-description"></p>
+        <dl class="details-list">
+          <dt>Category</dt><dd id="details-category"></dd>
+          <dt id="details-location-label">Location</dt><dd id="details-location"></dd>
+          <dt id="details-date-label">Date</dt><dd id="details-date"></dd>
+          <dt>Contact</dt><dd id="details-contact"></dd>
+          <dt>Reported on</dt><dd id="details-reported"></dd>
+        </dl>
+        <div class="status-change">
+          <p class="status-change-title">Update status:</p>
+          <div class="status-buttons">
+            <button type="button" class="btn-status" data-status="lost">Lost</button>
+            <button type="button" class="btn-status" data-status="found">Found</button>
+            <button type="button" class="btn-status" data-status="returned">Returned</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Small feedback message after every action -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+/* =============================================================
+   style.css - Shared design for all GymMatch pages.
+   ============================================================= */
+
+/* Colors used everywhere, so they can be changed in one place. */
+:root {
+  --primary: #e4572e;
+  --primary-dark: #c0441f;
+  --dark: #1f2933;
+  --text: #323f4b;
+  --light: #f5f7fa;
+  --white: #ffffff;
+  --good: #1f8a4c;
+  --bad: #c62828;
+  --border: #d9e2ec;
+  color-scheme: light; /* keep light form controls even if Windows is in dark mode */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: var(--light);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ---------- Navigation bar ---------- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 15px 40px;
+  background-color: var(--dark);
+}
+
+.logo {
+  color: var(--primary);
+  font-size: 24px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.navbar nav a {
+  color: var(--white);
+  text-decoration: none;
+  margin-left: 20px;
+}
+
+.navbar nav a:hover,
+.navbar nav a.active {
+  color: var(--primary);
+}
+
+/* ---------- Page layout ---------- */
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+h1 {
+  color: var(--dark);
+  margin-bottom: 10px;
+}
+
+h2 {
+  color: var(--dark);
+  margin: 30px 0 15px;
+}
+
+h3 {
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #7b8794;
+  font-size: 14px;
+}
+
+/* ---------- Home page ---------- */
+.hero {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: var(--dark);
+  color: var(--white);
+  border-radius: 12px;
+}
+
+.hero h1 {
+  color: var(--white);
+  font-size: 36px;
+}
+
+.hero p {
+  max-width: 600px;
+  margin: 0 auto 25px;
+}
+
+.hero-buttons .btn {
+  margin: 5px;
+}
+
+/* ---------- Cards and grids ---------- */
+.card {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.steps-grid,
+.gym-grid,
+.plan-grid,
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  background-color: var(--primary);
+  color: var(--white);
+  border: 2px solid var(--primary);
+  padding: 10px 24px;
+  border-radius: 6px;
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background-color: var(--primary-dark);
+  border-color: var(--primary-dark);
+}
+
+.btn-outline {
+  background-color: transparent;
+}
+
+/* ---------- Forms ---------- */
+.form {
+  max-width: 500px;
+  margin-top: 20px;
+}
+
+.form label {
+  display: block;
+  font-weight: bold;
+  margin: 15px 0 5px;
+}
+
+.form input,
+.form select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 16px;
+  background-color: var(--white);
+  color: var(--text);
+}
+
+.form input:focus,
+.form select:focus {
+  outline: 2px solid var(--primary);
+}
+
+.form .btn {
+  margin-top: 20px;
+  width: 100%;
+}
+
+.error {
+  color: var(--bad);
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+/* ---------- Gym results ---------- */
+.gym-card {
+  position: relative;
+}
+
+.gym-card.best {
+  border: 3px solid var(--primary);
+}
+
+.badge {
+  display: inline-block;
+  background-color: var(--primary);
+  color: var(--white);
+  font-size: 13px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+}
+
+.score {
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.reasons {
+  padding-left: 18px;
+}
+
+.good {
+  color: var(--good);
+}
+
+.bad {
+  color: var(--bad);
+}
+
+.plan-grid ul {
+  padding-left: 18px;
+}
+
+/* ---------- Diet results ---------- */
+.stat {
+  text-align: center;
+}
+
+.stat-value {
+  display: block;
+  font-size: 28px;
+  font-weight: bold;
+  color: var(--dark);
+}
+
+.stat-label {
+  font-size: 14px;
+}
+
+.stat.highlight {
+  border: 3px solid var(--primary);
+}
+
+#diet-results h3 {
+  margin-top: 25px;
+}
+
+.note {
+  font-size: 14px;
+  color: #616e7c;
+  margin-top: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--white);
+}
+
+th,
+td {
+  border: 1px solid var(--border);
+  padding: 10px;
+  text-align: left;
+}
+
+th {
+  background-color: var(--dark);
+  color: var(--white);
+}
+
+/* ---------- Small screens (phones) ---------- */
+@media (max-width: 600px) {
+  .navbar {
+    padding: 15px 20px;
+  }
+
+  .navbar nav a {
+    margin-left: 0;
+    margin-right: 15px;
+  }
+
+  .hero h1 {
+    font-size: 26px;
+  }
+}

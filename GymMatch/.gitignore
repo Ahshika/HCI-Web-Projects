@@ -1,0 +1,7 @@
+# Code-analysis output (reveals the project's structure) - never publish
+.ua/
+.understand-anything/
+
+# Test run artifacts
+test-results/playwright-artifacts/
+node_modules/

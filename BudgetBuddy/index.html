@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budget Buddy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">💰</span>
+        <div>
+          <p class="brand-name">Budget Buddy</p>
+          <p class="brand-tagline">Your student money helper</p>
+        </div>
+      </div>
+      <nav aria-label="Page sections">
+        <ul class="nav-list">
+          <li><a href="#dashboard">Dashboard</a></li>
+          <li><a href="#forms">Add Expense</a></li>
+          <li><a href="#expenses">Expenses</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- ===================== DASHBOARD ===================== -->
+    <section id="dashboard" aria-labelledby="dashboard-title">
+      <h1 id="dashboard-title" class="page-title">Monthly Overview</h1>
+
+      <div class="cards">
+        <div class="card stat-card stat-budget">
+          <p class="stat-label"><span aria-hidden="true">🎯</span> Total Budget</p>
+          <p class="stat-value" id="total-budget">0.00</p>
+        </div>
+        <div class="card stat-card stat-spent">
+          <p class="stat-label"><span aria-hidden="true">💸</span> Total Expenses</p>
+          <p class="stat-value" id="total-expenses">0.00</p>
+        </div>
+        <div class="card stat-card stat-left">
+          <p class="stat-label"><span aria-hidden="true">👛</span> Remaining Balance</p>
+          <p class="stat-value" id="remaining">0.00</p>
+        </div>
+        <div class="card stat-card stat-count">
+          <p class="stat-label"><span aria-hidden="true">🧾</span> Transactions</p>
+          <p class="stat-value" id="transaction-count">0</p>
+        </div>
+      </div>
+
+      <!-- Progress and warning -->
+      <div class="card progress-card">
+        <div class="progress-header">
+          <h2>Budget Used</h2>
+          <p class="progress-percent" id="progress-percent">0%</p>
+        </div>
+        <div class="progress-bar" id="progress-bar" role="progressbar" aria-label="Budget used"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-fill" id="progress-fill"></div>
+          <span class="progress-mark mark-70" aria-hidden="true"></span>
+          <span class="progress-mark mark-90" aria-hidden="true"></span>
+        </div>
+        <p class="progress-scale" aria-hidden="true"><span>0%</span><span>70%</span><span>90%</span><span>100%</span></p>
+        <div id="budget-message" class="budget-message level-none" role="status" aria-live="polite">
+          Set your monthly budget to start tracking.
+        </div>
+      </div>
+
+      <!-- Spending by category (simple CSS bars, no chart library) -->
+      <div class="card">
+        <h2>Spending by Category</h2>
+        <div id="category-bars" class="category-bars"></div>
+      </div>
+    </section>
+
+    <!-- ===================== FORMS ===================== -->
+    <div id="forms" class="two-columns">
+
+      <section class="card" aria-labelledby="budget-title">
+        <h2 id="budget-title"><span aria-hidden="true">🎯</span> Set Monthly Budget</h2>
+        <form id="budget-form" novalidate>
+          <div class="form-group">
+            <label for="budget-input">Budget amount (<span class="currency-name"></span>) <span class="required">*</span></label>
+            <input type="number" id="budget-input" min="1" step="0.01" inputmode="decimal" placeholder="e.g. 3000" aria-describedby="budget-input-error">
+            <p class="error" id="budget-input-error"></p>
+          </div>
+          <button type="submit" class="btn btn-primary" id="budget-button">Save Budget</button>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="expense-title">
+        <h2 id="expense-title"><span aria-hidden="true">➕</span> Add Expense</h2>
+        <form id="expense-form" novalidate>
+          <div class="form-group">
+            <label for="expense-name">Expense name <span class="required">*</span></label>
+            <input type="text" id="expense-name" maxlength="40" placeholder="e.g. Lunch at the cafeteria" aria-describedby="expense-name-error">
+            <p class="error" id="expense-name-error"></p>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="expense-amount">Amount (<span class="currency-name"></span>) <span class="required">*</span></label>
+              <input type="number" id="expense-amount" min="0.01" step="0.01" inputmode="decimal" placeholder="e.g. 85" aria-describedby="expense-amount-error">
+              <p class="error" id="expense-amount-error"></p>
+            </div>
+            <div class="form-group">
+              <label for="expense-date">Date <span class="required">*</span></label>
+              <input type="date" id="expense-date" aria-describedby="expense-date-error">
+              <p class="error" id="expense-date-error"></p>
+            </div>
+          </div>
+          <fieldset class="form-group">
+            <legend>Category <span class="required">*</span></legend>
+            <div class="category-options" id="category-options"></div>
+            <p class="error" id="expense-category-error"></p>
+          </fieldset>
+          <button type="submit" class="btn btn-primary btn-full">Add Expense</button>
+        </form>
+      </section>
+    </div>
+
+    <!-- ===================== EXPENSE LIST ===================== -->
+    <section id="expenses" class="card" aria-labelledby="list-title">
+      <div class="list-header">
+        <h2 id="list-title"><span aria-hidden="true">🧾</span> Expense List</h2>
+        <div class="inline-field">
+          <label for="category-filter">Category</label>
+          <select id="category-filter">
+            <option value="all">All categories</option>
+          </select>
+        </div>
+      </div>
+      <p class="list-summary" id="list-summary" aria-live="polite"></p>
+      <ul id="expense-list" class="expense-list"></ul>
+    </section>
+  </main>
+
+  <!-- Small feedback message after every action -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

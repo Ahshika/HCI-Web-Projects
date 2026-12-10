@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Life Organizer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Sidebar navigation ===== -->
+  <aside class="sidebar">
+    <div class="logo">
+      <span class="logo-icon" aria-hidden="true">🗂️</span>
+      <span class="logo-text">Life Organizer</span>
+    </div>
+
+    <nav aria-label="Main navigation">
+      <ul class="nav-list">
+        <li>
+          <button class="nav-btn active" data-section="dashboard" aria-current="page">
+            <span aria-hidden="true">🏠</span> Dashboard
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-section="tasks">
+            <span aria-hidden="true">✅</span> Tasks
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-section="goals">
+            <span aria-hidden="true">🎯</span> Goals
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- ===== Main content ===== -->
+  <main class="main">
+
+    <!-- ===== Dashboard section ===== -->
+    <section id="dashboard" class="section active">
+      <header class="page-header">
+        <h1 id="welcome-message">Welcome!</h1>
+        <p id="current-date" class="subtitle"></p>
+      </header>
+
+      <div class="cards">
+        <div class="card stat-card">
+          <span class="stat-icon" aria-hidden="true">📋</span>
+          <p class="stat-label">Total Tasks</p>
+          <p id="total-tasks" class="stat-number">0</p>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-icon" aria-hidden="true">✔️</span>
+          <p class="stat-label">Completed</p>
+          <p id="completed-tasks" class="stat-number">0</p>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-icon" aria-hidden="true">⏳</span>
+          <p class="stat-label">Pending</p>
+          <p id="pending-tasks" class="stat-number">0</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Your Progress</h2>
+        <div class="progress-bar" role="progressbar" aria-label="Completed tasks"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <p id="progress-text" class="progress-text">0% of your tasks are completed</p>
+      </div>
+
+      <div class="card">
+        <h2>Today's Tasks</h2>
+        <ul id="today-list" class="simple-list"></ul>
+      </div>
+    </section>
+
+    <!-- ===== Tasks section ===== -->
+    <section id="tasks" class="section">
+      <header class="page-header">
+        <h1>Tasks</h1>
+        <p class="subtitle">Add, complete and organize your tasks.</p>
+      </header>
+
+      <div class="card">
+        <h2>Add a New Task</h2>
+        <form id="task-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="task-title">Title <span class="required">*</span></label>
+              <input type="text" id="task-title" maxlength="60"
+                     placeholder="e.g. Study for the HCI exam" aria-describedby="task-title-error">
+              <p class="error" id="task-title-error"></p>
+            </div>
+            <div class="form-group">
+              <label for="task-date">Due Date <span class="required">*</span></label>
+              <input type="date" id="task-date" aria-describedby="task-date-error">
+              <p class="error" id="task-date-error"></p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="task-description">Description (optional)</label>
+            <textarea id="task-description" rows="2" maxlength="200"
+                      placeholder="Add a few details..."></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="task-category">Category</label>
+              <select id="task-category">
+                <option value="University">University</option>
+                <option value="Personal">Personal</option>
+                <option value="Work">Work</option>
+                <option value="Health">Health</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="task-priority">Priority</label>
+              <select id="task-priority">
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">+ Add Task</button>
+        </form>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter tasks">
+        <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-btn" data-filter="pending" aria-pressed="false">Pending</button>
+        <button class="filter-btn" data-filter="completed" aria-pressed="false">Completed</button>
+        <button class="filter-btn" data-filter="high" aria-pressed="false">High Priority</button>
+      </div>
+
+      <div id="task-list" class="task-list"></div>
+    </section>
+
+    <!-- ===== Goals section ===== -->
+    <section id="goals" class="section">
+      <header class="page-header">
+        <h1>Goals</h1>
+        <p class="subtitle">Write down what you want to achieve.</p>
+      </header>
+
+      <div class="card">
+        <h2>Add a New Goal</h2>
+        <form id="goal-form" class="inline-form" novalidate>
+          <div class="form-group grow">
+            <label for="goal-title">Goal <span class="required">*</span></label>
+            <input type="text" id="goal-title" maxlength="80"
+                   placeholder="e.g. Read 10 books this year" aria-describedby="goal-title-error">
+            <p class="error" id="goal-title-error"></p>
+          </div>
+          <button type="submit" class="btn btn-primary">+ Add Goal</button>
+        </form>
+      </div>
+
+      <div id="goal-list" class="task-list"></div>
+    </section>
+  </main>
+
+  <!-- Small message that appears after every action -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

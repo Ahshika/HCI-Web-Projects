@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergency Campus Guide</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Header (the emergency button is always visible) ===== -->
+  <header class="header">
+    <div class="header-inner">
+      <button class="brand" data-go="home" aria-label="Emergency Campus Guide, go to home">
+        <span aria-hidden="true">🧭</span> Campus Guide
+      </button>
+      <button class="sos-btn" data-go="emergency">
+        <span aria-hidden="true">🚨</span> Emergency
+      </button>
+    </div>
+    <nav class="tabs" aria-label="Main navigation">
+      <button class="tab active" data-section="home" aria-current="page"><span aria-hidden="true">🏠</span> Home</button>
+      <button class="tab" data-section="emergency"><span aria-hidden="true">🚑</span> Emergency</button>
+      <button class="tab" data-section="locations"><span aria-hidden="true">🔎</span> Locations</button>
+      <button class="tab" data-section="map"><span aria-hidden="true">🗺️</span> Campus Map</button>
+    </nav>
+  </header>
+
+  <main class="main">
+
+    <!-- ===================== HOME ===================== -->
+    <section id="home" class="section active" aria-labelledby="home-title">
+      <div class="welcome">
+        <h1 id="home-title">Welcome to the Campus Guide 👋</h1>
+        <p>Find any place on campus and get help fast in an emergency.</p>
+        <form id="home-search-form" class="search-box" role="search">
+          <label for="home-search" class="visually-hidden">Search for a place</label>
+          <input type="search" id="home-search" placeholder="Where do you want to go? e.g. library">
+          <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+      </div>
+
+      <h2 class="block-title">Quick Access</h2>
+      <div class="quick-grid">
+        <button class="quick-btn quick-danger" data-go="emergency">
+          <span class="quick-icon" aria-hidden="true">🚨</span>
+          <span>I need help now</span>
+        </button>
+        <button class="quick-btn" data-show-location="medical">
+          <span class="quick-icon" aria-hidden="true">🏥</span>
+          <span>Medical Unit</span>
+        </button>
+        <button class="quick-btn" data-show-location="security">
+          <span class="quick-icon" aria-hidden="true">🛡️</span>
+          <span>Security Office</span>
+        </button>
+        <button class="quick-btn" data-go="locations">
+          <span class="quick-icon" aria-hidden="true">🔎</span>
+          <span>Find a place</span>
+        </button>
+        <button class="quick-btn" data-go="map">
+          <span class="quick-icon" aria-hidden="true">🗺️</span>
+          <span>Campus map</span>
+        </button>
+      </div>
+
+      <div class="two-columns">
+        <div class="card">
+          <h2>Emergency Contacts</h2>
+          <ul id="contact-list" class="contact-list"></ul>
+          <p class="note">Campus extensions are examples for this project. Replace them with your university's real numbers in <code>script.js</code>.</p>
+        </div>
+        <div class="card">
+          <h2>Important Locations</h2>
+          <ul id="important-list" class="important-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== EMERGENCY ===================== -->
+    <section id="emergency" class="section" aria-labelledby="emergency-title">
+      <div class="page-header">
+        <h1 id="emergency-title">Emergency Help</h1>
+        <p class="subtitle">Choose what is happening. You will see what to do, step by step.</p>
+      </div>
+
+      <div class="call-bar">
+        <a class="call-big call-red" href="tel:123"><span aria-hidden="true">🚑</span> Ambulance <strong>123</strong></a>
+        <a class="call-big call-orange" href="tel:180"><span aria-hidden="true">🚒</span> Fire <strong>180</strong></a>
+        <a class="call-big call-blue" href="tel:122"><span aria-hidden="true">🚓</span> Police <strong>122</strong></a>
+      </div>
+
+      <div class="emergency-grid" id="emergency-buttons"></div>
+
+      <div id="guide" class="card guide hidden" tabindex="-1" aria-live="polite">
+        <h2 id="guide-title"></h2>
+        <ol id="guide-steps" class="guide-steps"></ol>
+        <div class="guide-actions" id="guide-actions"></div>
+      </div>
+
+      <p class="note">This guide gives general advice. Always follow instructions from campus security and emergency staff.</p>
+    </section>
+
+    <!-- ===================== LOCATIONS ===================== -->
+    <section id="locations" class="section" aria-labelledby="locations-title">
+      <div class="page-header">
+        <h1 id="locations-title">Campus Locations</h1>
+        <p class="subtitle">Search by name, then tap "Show on map" to see where it is.</p>
+      </div>
+
+      <div class="search-row">
+        <label for="location-search">Search locations by name</label>
+        <input type="search" id="location-search" placeholder="e.g. lab, library, medical">
+      </div>
+      <p id="results-count" class="results-count" aria-live="polite"></p>
+      <div id="location-list" class="location-grid"></div>
+    </section>
+
+    <!-- ===================== MAP ===================== -->
+    <section id="map" class="section" aria-labelledby="map-title">
+      <div class="page-header">
+        <h1 id="map-title">Campus Map</h1>
+        <p class="subtitle">Tap a marker to see information about the place.</p>
+      </div>
+
+      <div class="map-layout">
+        <div class="map-wrapper">
+          <!-- The map is drawn with simple HTML boxes and CSS -->
+          <div class="map" id="campus-map">
+            <div class="map-area green" style="left:3%; top:78%; width:32%; height:19%;"><span>Main Square</span></div>
+            <div class="map-area parking" style="left:65%; top:78%; width:32%; height:19%;"><span>Parking</span></div>
+            <div class="road road-h" style="top:42%;"></div>
+            <div class="road road-v" style="top:42%; height:58%;"></div>
+            <div class="gate" style="left:42%; top:94%;">Main Gate</div>
+
+            <div class="building" style="left:6%; top:8%; width:28%; height:30%;"><span>A · Engineering</span></div>
+            <div class="building" style="left:38%; top:8%; width:24%; height:30%;"><span>B · Computer Science</span></div>
+            <div class="building" style="left:66%; top:8%; width:28%; height:30%;"><span>C · Business</span></div>
+            <div class="building" style="left:6%; top:50%; width:28%; height:24%;"><span>D · Library</span></div>
+            <div class="building" style="left:38%; top:50%; width:24%; height:24%;"><span>F · Student Services</span></div>
+            <div class="building" style="left:66%; top:50%; width:28%; height:24%;"><span>E · Cafeteria</span></div>
+
+            <!-- Markers are added here by script.js -->
+            <div id="map-markers"></div>
+          </div>
+
+          <ul class="legend" aria-label="Map legend">
+            <li><span class="legend-dot type-faculty"></span> Faculty</li>
+            <li><span class="legend-dot type-lab"></span> Laboratory</li>
+            <li><span class="legend-dot type-service"></span> Service</li>
+            <li><span class="legend-dot type-emergency"></span> Emergency</li>
+          </ul>
+        </div>
+
+        <aside id="map-details" class="card map-details" tabindex="-1" aria-live="polite">
+          <p class="details-placeholder">👆 Tap a marker on the map to see the place's details.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QueueLess</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🎫</span>
+        <div>
+          <p class="brand-name">QueueLess</p>
+          <p class="brand-tagline">Take a number. Skip the line.</p>
+        </div>
+      </div>
+      <nav aria-label="Page sections">
+        <ul class="nav-list">
+          <li><a href="#dashboard">Dashboard</a></li>
+          <li><a href="#take-number">Take a Number</a></li>
+          <li><a href="#waiting-list">Waiting List</a></li>
+          <li><a href="#staff">Staff Panel</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- ===================== DASHBOARD ===================== -->
+    <section id="dashboard" aria-labelledby="dashboard-title">
+      <h1 id="dashboard-title" class="section-heading">Queue Dashboard</h1>
+
+      <div class="summary">
+        <div class="card summary-card now-serving-card">
+          <p class="summary-label">Now Serving</p>
+          <p class="big-number" id="now-serving" aria-live="polite">—</p>
+          <p class="summary-sub" id="now-serving-service">No one has been called yet</p>
+        </div>
+        <div class="card summary-card">
+          <p class="summary-label">Total Waiting</p>
+          <p class="big-number" id="total-waiting">0</p>
+          <p class="summary-sub">people in all queues</p>
+        </div>
+        <div class="card summary-card">
+          <p class="summary-label">Estimated Waiting Time</p>
+          <p class="big-number" id="average-wait">0<span class="unit">min</span></p>
+          <p class="summary-sub">average for a new ticket</p>
+        </div>
+        <div class="card summary-card">
+          <p class="summary-label">Queue Status</p>
+          <p class="status-pill" id="overall-status">🟢 Empty</p>
+          <p class="summary-sub" id="overall-status-text">No waiting, come right in!</p>
+        </div>
+      </div>
+
+      <h2 class="sub-heading">Services</h2>
+      <div class="services" id="service-cards"></div>
+    </section>
+
+    <div class="two-columns">
+
+      <!-- ===================== TAKE A NUMBER ===================== -->
+      <section id="take-number" class="card" aria-labelledby="take-number-title">
+        <h2 id="take-number-title"><span aria-hidden="true">✋</span> Take a Queue Number</h2>
+        <form id="ticket-form" novalidate>
+          <div class="form-group">
+            <label for="user-name">Your name <span class="required">*</span></label>
+            <input type="text" id="user-name" maxlength="30" autocomplete="name" placeholder="e.g. Ahmed Hassan" aria-describedby="user-name-error">
+            <p class="error" id="user-name-error"></p>
+          </div>
+
+          <fieldset class="form-group">
+            <legend>Choose a service <span class="required">*</span></legend>
+            <div class="service-options" id="service-options"></div>
+            <p class="error" id="service-error"></p>
+          </fieldset>
+
+          <p class="wait-preview" id="wait-preview" aria-live="polite">Choose a service to see the current waiting time.</p>
+
+          <button type="submit" class="btn btn-primary btn-large">Get My Queue Number</button>
+        </form>
+      </section>
+
+      <!-- ===================== YOUR TICKET ===================== -->
+      <section id="your-ticket" class="card" aria-labelledby="ticket-title">
+        <h2 id="ticket-title"><span aria-hidden="true">🎟️</span> Your Ticket</h2>
+
+        <div id="no-ticket" class="no-ticket">
+          <p class="no-ticket-icon" aria-hidden="true">🎫</p>
+          <p>You don't have a ticket yet.</p>
+          <p class="muted">Fill in the form to get your queue number.</p>
+        </div>
+
+        <div id="ticket" class="ticket hidden" aria-live="polite">
+          <p class="ticket-label">Your number</p>
+          <p class="ticket-number" id="ticket-number"></p>
+          <p class="ticket-status" id="ticket-status"></p>
+          <dl class="ticket-details">
+            <dt>Name</dt><dd id="ticket-name"></dd>
+            <dt>Service</dt><dd id="ticket-service"></dd>
+            <dt>People ahead</dt><dd id="ticket-ahead"></dd>
+            <dt>Estimated wait</dt><dd id="ticket-wait"></dd>
+            <dt>Taken at</dt><dd id="ticket-time"></dd>
+          </dl>
+          <div class="ticket-buttons">
+            <button type="button" class="btn btn-danger-outline" id="cancel-ticket">Cancel My Ticket</button>
+            <button type="button" class="btn btn-secondary hidden" id="new-ticket">Take Another Number</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="two-columns wide-left">
+
+      <!-- ===================== WAITING LIST ===================== -->
+      <section id="waiting-list" class="card" aria-labelledby="waiting-title">
+        <div class="card-header">
+          <h2 id="waiting-title"><span aria-hidden="true">📋</span> Waiting List</h2>
+          <div class="inline-field">
+            <label for="list-filter">Show</label>
+            <select id="list-filter">
+              <option value="all">All services</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Position</th>
+                <th scope="col">Number</th>
+                <th scope="col">Name</th>
+                <th scope="col">Service</th>
+                <th scope="col">Est. wait</th>
+                <th scope="col"><span class="sr-only">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="waiting-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===================== STAFF SIMULATION ===================== -->
+      <section id="staff" class="card staff-card" aria-labelledby="staff-title">
+        <h2 id="staff-title"><span aria-hidden="true">🧑‍💼</span> Staff Panel</h2>
+        <p class="muted">Simulation: press a button to call the next person of that service.</p>
+        <div id="call-buttons" class="call-buttons"></div>
+        <button type="button" class="btn btn-danger btn-full" id="reset-queue">⟲ Reset Queue</button>
+      </section>
+    </div>
+  </main>
+
+  <!-- Small feedback message after every action -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

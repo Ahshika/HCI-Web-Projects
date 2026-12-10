@@ -1,0 +1,20 @@
+﻿
+Running 15 tests using 1 worker
+
+  ok  1 gymmatch.spec.js:22:3 › Home page › loads and links to the other pages (558ms)
+  ok  2 gymmatch.spec.js:36:3 › Gym logic functions › distance, time, hours, split and equipment (178ms)
+  ok  3 gymmatch.spec.js:75:3 › Find My Gym page › shows an error when no area is chosen (191ms)
+  ok  4 gymmatch.spec.js:83:3 › Find My Gym page › shows an error for a wrong budget (211ms)
+  ok  5 gymmatch.spec.js:92:3 › Find My Gym page › ranks the gyms: living in Smouha with a good budget picks the Smouha gym (242ms)
+  ok  6 gymmatch.spec.js:115:3 › Find My Gym page › scores are sorted and closed / over-budget gyms are explained (242ms)
+  ok  7 gymmatch.spec.js:147:3 › Diet logic functions › BMI, BMR, macros and validation (175ms)
+  ok  8 gymmatch.spec.js:183:3 › Diet Plan page › calculates a full plan without InBody data (235ms)
+  ok  9 gymmatch.spec.js:205:3 › Diet Plan page › uses Katch-McArdle when body fat is given, and the goal changes calories (218ms)
+  ok 10 gymmatch.spec.js:220:3 › Diet Plan page › shows an error for wrong weight and does not show results (211ms)
+  ok 11 gymmatch.spec.js:230:3 › Diet Plan page › shows an error when fields are empty (187ms)
+  ok 12 gymmatch.spec.js:240:3 › Phone screen › form fields stay white even in Windows dark mode (182ms)
+  ok 13 gymmatch.spec.js:250:5 › Phone screen › index.html has no sideways scrolling on a phone (147ms)
+  ok 14 gymmatch.spec.js:250:5 › Phone screen › gym.html has no sideways scrolling on a phone (151ms)
+  ok 15 gymmatch.spec.js:250:5 › Phone screen › diet.html has no sideways scrolling on a phone (152ms)
+
+  15 passed (4.2s)

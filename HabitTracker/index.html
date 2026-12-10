@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Habit Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🌱</span>
+        <div>
+          <p class="brand-name">Habit Tracker</p>
+          <p class="brand-date" id="today-date"></p>
+        </div>
+      </div>
+      <nav aria-label="Page sections">
+        <ul class="nav-list">
+          <li><a href="#dashboard">Dashboard</a></li>
+          <li><a href="#habits">Today</a></li>
+          <li><a href="#add-habit">Add Habit</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- ===================== DASHBOARD ===================== -->
+    <section id="dashboard" aria-labelledby="dashboard-title">
+      <h1 id="dashboard-title" class="page-title">Today's Progress</h1>
+
+      <div class="stats">
+        <div class="card stat-card">
+          <span class="stat-icon" aria-hidden="true">📋</span>
+          <span class="stat-number" id="stat-total">0</span>
+          <span class="stat-label">Total habits</span>
+        </div>
+        <div class="card stat-card stat-done">
+          <span class="stat-icon" aria-hidden="true">✅</span>
+          <span class="stat-number" id="stat-done">0</span>
+          <span class="stat-label">Completed today</span>
+        </div>
+        <div class="card stat-card stat-left">
+          <span class="stat-icon" aria-hidden="true">⏳</span>
+          <span class="stat-number" id="stat-left">0</span>
+          <span class="stat-label">Remaining today</span>
+        </div>
+        <div class="card stat-card stat-streak">
+          <span class="stat-icon" aria-hidden="true">🔥</span>
+          <span class="stat-number" id="stat-streak">0</span>
+          <span class="stat-label">Best current streak</span>
+        </div>
+      </div>
+
+      <div class="card progress-card">
+        <div class="progress-head">
+          <h2>Daily progress</h2>
+          <span class="progress-percent" id="daily-percent">0%</span>
+        </div>
+        <div class="progress-bar" id="daily-bar" role="progressbar" aria-label="Habits completed today"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-fill" id="daily-fill"></div>
+        </div>
+        <p class="motivation" id="motivation" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <div class="two-columns">
+
+      <!-- ===================== ADD HABIT ===================== -->
+      <section id="add-habit" class="card" aria-labelledby="add-title">
+        <h2 id="add-title"><span aria-hidden="true">➕</span> Add a New Habit</h2>
+        <form id="habit-form" novalidate>
+          <div class="form-group">
+            <label for="habit-name">Habit name <span class="required">*</span></label>
+            <input type="text" id="habit-name" maxlength="40" placeholder="e.g. Drink 8 glasses of water" aria-describedby="habit-name-error">
+            <p class="error" id="habit-name-error"></p>
+            <div class="suggestions" aria-label="Suggestions">
+              <span class="suggestions-label">Ideas:</span>
+              <button type="button" class="chip" data-name="Drink 8 glasses of water" data-category="Health">💧 Drink water</button>
+              <button type="button" class="chip" data-name="Read for 20 minutes" data-category="Study">📖 Read 20 min</button>
+              <button type="button" class="chip" data-name="Walk 30 minutes" data-category="Fitness">🚶 Walk 30 min</button>
+              <button type="button" class="chip" data-name="Sleep before midnight" data-category="Health">😴 Sleep early</button>
+            </div>
+          </div>
+
+          <fieldset class="form-group">
+            <legend>Category <span class="required">*</span></legend>
+            <div class="category-options" id="category-options"></div>
+            <p class="error" id="category-error"></p>
+          </fieldset>
+
+          <div class="form-group">
+            <label for="habit-frequency">Frequency</label>
+            <select id="habit-frequency"></select>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Add Habit</button>
+        </form>
+      </section>
+
+      <!-- ===================== WEEKLY PROGRESS ===================== -->
+      <section class="card" aria-labelledby="week-title">
+        <div class="progress-head">
+          <h2 id="week-title"><span aria-hidden="true">📅</span> Weekly Progress</h2>
+          <span class="progress-percent" id="weekly-percent">0%</span>
+        </div>
+        <p class="hint">Completion of scheduled habits in the last 7 days.</p>
+        <div class="week-chart" id="week-chart"></div>
+      </section>
+    </div>
+
+    <!-- ===================== HABIT LIST ===================== -->
+    <section id="habits" aria-labelledby="habits-title">
+      <h2 id="habits-title" class="list-title">Today's Habits</h2>
+      <div id="celebration" class="celebration hidden" role="status">
+        🎉 Amazing! You completed all of today's habits. Keep it up!
+      </div>
+      <div id="habit-list" class="habit-grid"></div>
+    </section>
+  </main>
+
+  <!-- Small feedback message after every action -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
